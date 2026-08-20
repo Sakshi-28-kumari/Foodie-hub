@@ -1,0 +1,283 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f8f8f8;
+}
+.nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    background-color:orange;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0 40px;
+    
+}
+.head{
+    font-size: 65px;
+}
+.hub{
+    color: white;}
+
+
+.navlist{
+    display: flex;
+    align-items: center;
+     font-size: 22px;
+    gap: 35px;
+    list-style: none;
+    flex-wrap: wrap;
+
+
+}
+ul li a{
+    text-decoration: none;
+}
+.Home{
+    text-decoration: underline;
+}
+.Home:hover{
+    color: orange;
+    text-decoration: underline;
+}
+.searchBox{
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 30px;
+    padding: 6px 6px 6px 18px;
+    overflow: hidden;
+}
+.searchInput{
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 160px;
+    background: transparent;
+}
+.searchBtn{
+    border: none;
+    background-color: black;
+    color: orange;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+.searchBtn:hover{
+    background-color: orange;
+     color: black;
+}
+
+.contact{
+    width:90%;
+    margin:auto;
+    margin-top: 40px;
+    padding:7rem;
+}
+body{
+    background-color: #eee;
+}
+
+.contact h1{
+    text-align:center;
+    color:#d35400;
+    font-size:40px;
+}
+
+.contact p{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.container{
+    display:flex;
+    justify-content:space-between;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.info{
+    flex:1;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+.info h2{
+    margin-bottom:20px;
+}
+
+.info p{
+    text-align:left;
+    margin:15px 0;
+}
+
+.info i{
+    color:#d35400;
+    margin-right:10px;
+}
+
+.social a{
+    font-size:25px;
+    margin-right:15px;
+    color:#d35400;
+}
+
+.form{
+    flex:1;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 5px 10px rgba(0,0,0,.1);
+}
+
+.form input,
+.form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#d35400;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#a04000;
+}
+.footer{
+    background-color: black;
+    color: #f2f2f2;
+    padding: 60px 40px 0 40px;
+    font-family: "Montserrat", sans-serif;
+}
+.footerContent{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.footerCol{
+    flex: 1 1 220px;
+}
+.footerBrand{
+    flex: 1 1 300px;
+}
+.footerLogo{
+    font-size: 32px;
+    color: white;
+    margin-bottom: 15px;
+}
+.footerLogo .hub{
+    color: orange;
+}
+footerAbout{
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cfcfcf;
+    max-width: 320px;
+}
+.footerCol h3{
+    color: orange;
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-family: "Playfair Display", serif;
+}
+.footerLinks{
+    list-style: none;
+}
+.footerLinks li{
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #cfcfcf;
+}
+.footerLinks a{
+    color: #cfcfcf;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+.footerLinks a:hover{
+    color: orange;
+}
+.footerLinks i{
+    color: orange;
+    margin-right: 8px;
+    width: 16px;
+}
+.socials{
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.socials a{
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    color: orange;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.socials a:hover{
+    background-color: orange;
+    color: black;
+}
+.footerBottom{
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: #aaaaaa;
+}
+
+@media(max-width: 992px){
+    .head{ font-size: 45px; }
+    .navlist{ font-size: 18px; gap: 20px; }
+    .heading, .heading2{ font-size: 45px; }
+    .cards{ gap: 60px; }
+}
+@media(max-width: 768px){
+    .nav{
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+  .navlist{
+        justify-content: center;
+        gap: 15px;
+        font-size: 16px;
+    }
+    .searchBox{ width: 100%; }
+    .searchInput{ width: 100%; }
+.footerContent{ text-align: center; justify-content: center; }
+    .footerAbout{ margin: 0 auto; }
+    .socials{ justify-content: center; }}

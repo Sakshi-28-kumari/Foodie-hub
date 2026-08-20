@@ -1,0 +1,419 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    background-color:orange;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0 40px;
+    
+}
+.head{
+    font-size: 65px;
+}
+.hub{
+    color: white;}
+
+
+.navlist{
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    gap: 35px;
+    list-style: none;
+    flex-wrap: wrap;
+
+
+}
+ul li a{
+    text-decoration: none;
+}
+.Home{
+    text-decoration: underline;
+}
+.Home:hover{
+    color: orange;
+    text-decoration: underline;
+}
+.searchBox{
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border-radius: 30px;
+    padding: 6px 6px 6px 18px;
+    overflow: hidden;
+}
+.searchInput{
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 160px;
+    background: transparent;
+}
+.searchBtn{
+    border: none;
+    background-color: black;
+    color: orange;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+.searchBtn:hover{
+    background-color: orange;
+    color: black;
+}
+.herosection{
+    background-image: url(Food1.png);
+    background-size: cover;
+    background-position: center;
+    height: 700px;
+    width: 100%;
+    padding-top: 30px;
+
+}
+
+.heading{
+    padding-top: 10px;
+    margin-top: 200px;
+    font-size: 60px;
+    color: white;
+    font-family:" Playfair Display", serif;
+    padding-left: 50px;
+}
+.heading2{
+    font-size: 60px;
+    font-family: "Playfair Display",serif;
+    color: orange;
+    padding-left: 50px;
+}
+.logo{
+    width: 100%;
+    height: 70px;
+    font-size: 40px;
+    padding-left: 50px;
+    color: orange;
+}
+.a{
+    font-size: 30px;
+    color: white;
+    padding-left: 50px;
+}
+.b{
+    font-size: 30px;
+    color: white;
+    padding-left: 50px;
+}
+.button{
+    padding-top: 30px;
+    padding-left: 50px;
+    display: inline-block;
+
+}
+.Explore{
+    font-size: 40px;
+    border-radius: 50px;
+    background-color: orange;
+    color: black;
+    padding: 10px;
+}
+.Explore a{
+    text-decoration: none;
+    color: black;
+}
+.book{
+    font-size: 40px;
+    border-radius: 10px;
+    color: orange;
+    background-color: black;
+    border-color: orange;
+    padding: 10px;
+    margin-left: 20px;
+}
+.book a{
+    text-decoration: none;
+    color: orange;
+}
+
+.Welcome{
+    font-size: 70px;
+    text-align: center;
+    margin-top: 40px;    
+}
+.line{
+    text-align: center;
+    font-size: 40px;
+    padding-top: 30px;
+}
+.categories{
+    font-size: 60px;
+    text-align: center;
+    margin-top: 70px;
+    font-family: "playfair Display",serif;
+    text-decoration: overline underline;
+    color: orange;
+}
+.cards{
+    display: flex;
+    justify-content:center ;
+    gap: 200px;
+    flex-wrap: wrap;
+    margin-bottom:60px;
+    margin-top: 40px;
+    overflow: hidden;
+
+    
+}
+.cards img{
+    width: 350px;
+    height: 400px;
+}
+.italian{
+    background: #fff;
+    border-radius: 15px;
+    width: 300px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition:0.3s ease;
+    text-align: center;
+}
+italian:hover{
+    transform:translateY(-10px)
+}
+
+.image{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.fresh{
+    font-size: 20px;
+}
+.pizza{
+    border-radius: 50px;
+    font-size: 30px;
+    padding: 10px ;
+    background-color: beige;
+}
+.pizza a{
+    text-decoration: none;
+    color: black;
+}
+.beverages{
+    background: #fff;
+    border-radius: 15px;
+    width: 300px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition:0.3s ease;
+    text-align: center;
+}
+.beverages a{
+    text-decoration: none;
+    color: black;
+}
+.beverages:hover{
+   transform: rotateX('20deg');
+}
+.coffee{
+    width: 100%;
+    height:220px;
+    object-fit: cover;
+}
+.cold{
+    font-size: 20px;
+}
+.tea{
+    border-radius: 50px;
+    font-size: 30px;
+    padding: 10px;
+    background-color: beige;
+}
+.desserts{
+    background: #fff;
+    border-radius: 15px;
+    width: 300px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition:0.3s ease;
+    text-align: center; 
+}
+.desserts:hover{
+    transform: translateX(10px);
+}
+.cake{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.craving{
+    font-size: 20px;
+}
+.choco{
+    border-radius: 50px;
+    font-size: 30px;
+    padding: 10px;
+    background-color: beige;
+}
+.choco a{
+    text-decoration: none;
+    color: black;
+}
+.footer{
+    background-color: black;
+    color: #f2f2f2;
+    padding: 60px 40px 0 40px;
+    font-family: "Montserrat", sans-serif;
+}
+.footerContent{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.footerCol{
+    flex: 1 1 220px;
+}
+.footerBrand{
+    flex: 1 1 300px;
+}
+.footerLogo{
+    font-size: 32px;
+    color: white;
+    margin-bottom: 15px;
+}
+.footerLogo .hub{
+    color: orange;
+}
+footerAbout{
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cfcfcf;
+    max-width: 320px;
+}
+.footerCol h3{
+    color: orange;
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-family: "Playfair Display", serif;
+}
+.footerLinks{
+    list-style: none;
+}
+.footerLinks li{
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #cfcfcf;
+}
+.footerLinks a{
+    color: #cfcfcf;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+.footerLinks a:hover{
+    color: orange;
+}
+.footerLinks i{
+    color: orange;
+    margin-right: 8px;
+    width: 16px;
+}
+.socials{
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.socials a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    color: orange;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.socials a:hover{
+    background-color: orange;
+    color: black;
+}
+.footerBottom{
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: #aaaaaa;
+}
+@media(max-width: 992px){
+    .head{ font-size: 45px; }
+    .navlist{ font-size: 18px; gap: 20px; }
+    .heading, .heading2{ font-size: 45px; }
+    .cards{ gap: 60px; }
+}
+
+
+@media(max-width: 768px){
+    .nav{
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+    .herosection{ margin-top: 220px; }
+    .navlist{
+        justify-content: center;
+        gap: 15px;
+        font-size: 16px;
+    }
+    .searchBox{ width: 100%; }
+    .searchInput{ width: 100%; }
+    .heading, .heading2{ font-size: 32px; padding-left: 20px; }
+    .a, .b{ font-size: 20px; padding-left: 20px; }
+    .logo{ font-size: 24px; padding-left: 20px; }
+    .button{ padding-left: 20px; }
+    .Explore, .book{ font-size: 22px; }
+    .Welcome{ font-size: 40px; }
+    .line{ font-size: 22px; padding: 0 20px; }
+    .categories{ font-size: 36px; }
+    .cards{ gap: 30px; }
+    .footerContent{ text-align: center; justify-content: center; }
+    .footerAbout{ margin: 0 auto; }
+    .socials{ justify-content: center; }
+}
+
+@media(max-width: 500px){
+    #main{
+        flex-direction: column;
+    }
+
+    #main #left{
+        width: 100%;
+    }
+    #main #right{
+        width: 100%;
+    }
+
+    .head{ font-size: 32px; }
+    .herosection{ height: 550px; margin-top: 260px; }
+    .heading, .heading2{ font-size: 24px; }
+    .Welcome{ font-size: 28px; }
+    .categories{ font-size: 26px; }
+    .footerCol h3{ font-size: 18px; }
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodieHub | My Profile</title>
+
+  <!-- Google Fonts: a warm serif for headings + a clean sans-serif for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Our own stylesheet -->
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- TOP NAVBAR -->
+  <!-- ============================================= -->
+    <div class="nav">
+        <h1 class="head">FOODIE <span class=hub>HUB</span></h1> 
+        <ul class="navlist">
+        <li><a  class="Home" href="index.html" alt="Home" target="_blank">Home</a></li>
+       <li> <a class="Menu" href="mymenu.html" alt="Menu" target="_blank">Menu</a></li>
+       <li><a class="Reservations" href="Reservation.html" alt="" target="_blank">Reservations</a></li>
+       <li><a class="Contatcs" href="contacts.html" alt="" target="_blank">Contatcs</a></li>
+       <li><a class="Profile" href="Profile.html" alt="" target="_blank">User Profile</a></li>
+        </ul>
+    
+
+     </div>
+
+  <!-- Toast / welcome message pops up here on load (created by JavaScript) -->
+  <div id="toast" class="toast"></div>
+
+  <main class="page-wrapper">
+
+    <!-- ============================================= -->
+    <!-- 1. PROFILE SECTION -->
+    <!-- ============================================= -->
+    <section class="card profile-card">
+      <!-- The little stamp/badge is our "signature" decorative touch,
+           like a wax seal on a restaurant loyalty card -->
+      <div class="profile-avatar-wrap">
+        <img
+          id="profileImage"
+          class="profile-avatar"
+          src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=300&h=300&fit=crop&crop=faces"
+          alt="Profile picture"
+        />
+        <span class="avatar-badge" title="Gold Member"><i class="fa-solid fa-star"></i></span>
+      </div>
+
+      <div class="profile-info">
+        <!-- Name is shown as text, and swapped for an input box when editing -->
+        <h1 id="profileName" class="profile-name">Vivek Yadav</h1>
+        <input
+          id="profileNameInput"
+          class="profile-name-input hidden"
+          type="text"
+          maxlength="30"
+        />
+
+        <p class="profile-email">
+          <i class="fa-regular fa-envelope"></i> Vivekyadav@gmail.com
+        </p>
+
+        <button id="editProfileBtn" class="btn btn-primary">
+          <i class="fa-regular fa-pen-to-square"></i>
+          <span id="editBtnText">Edit Profile</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 2. USER STATISTICS SECTION -->
+    <!-- ============================================= -->
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <i class="fa-solid fa-bag-shopping stat-icon"></i>
+        <h2 class="stat-number">24</h2>
+        <p class="stat-label">Total Orders</p>
+      </div>
+
+      <div class="card stat-card">
+        <i class="fa-solid fa-heart stat-icon"></i>
+        <h2 class="stat-number">6</h2>
+        <p class="stat-label">Favorite Items</p>
+      </div>
+
+      <div class="card stat-card">
+        <i class="fa-solid fa-coins stat-icon"></i>
+        <h2 class="stat-number">1,280</h2>
+        <p class="stat-label">Reward Points</p>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 3. RECENT ORDERS SECTION -->
+    <!-- ============================================= -->
+    <section class="section-block">
+      <h2 class="section-title"><i class="fa-solid fa-receipt"></i> Recent Orders</h2>
+
+      <div class="orders-grid">
+
+        <!-- Order card 1 -->
+        <div class="card order-card">
+          <img class="order-image" src="https://images.unsplash.com/photo-1548369937-47519962c11a?w=400&h=280&fit=crop" alt="Margherita Pizza" />
+          <div class="order-details">
+            <h3 class="order-name">Margherita Pizza</h3>
+            <p class="order-price">₹349</p>
+            <span class="status status-delivered"><i class="fa-solid fa-circle-check"></i> Delivered</span>
+          </div>
+        </div>
+
+        <!-- Order card 2 -->
+        <div class="card order-card">
+          <img class="order-image" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=400&h=280&fit=crop" alt="Butter Chicken" />
+          <div class="order-details">
+            <h3 class="order-name">Butter Chicken</h3>
+            <p class="order-price">₹429</p>
+            <span class="status status-preparing"><i class="fa-solid fa-kitchen-set"></i> Preparing</span>
+          </div>
+        </div>
+
+        <!-- Order card 3 -->
+        <div class="card order-card">
+          <img class="order-image" src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=400&h=280&fit=crop" alt="Veg Burger" />
+          <div class="order-details">
+            <h3 class="order-name">Veg Burger</h3>
+            <p class="order-price">₹199</p>
+            <span class="status status-cancelled"><i class="fa-solid fa-circle-xmark"></i> Cancelled</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 4. FAVORITE FOODS SECTION -->
+    <!-- ============================================= -->
+    <section class="section-block">
+      <h2 class="section-title"><i class="fa-solid fa-heart"></i> Favorite Foods</h2>
+
+      <!-- All favorite cards live inside this container so JavaScript
+           can find and remove them easily -->
+      <div id="favoritesGrid" class="favorites-grid">
+
+        <div class="card favorite-card" data-food="Paneer Tikka">
+          <img class="favorite-image" src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=300&h=220&fit=crop" alt="Paneer Tikka" />
+          <h3 class="favorite-name">Paneer Tikka</h3>
+          <button class="btn btn-outline remove-fav-btn">
+            <i class="fa-regular fa-heart-crack"></i> Remove Favorite
+          </button>
+        </div>
+
+        <div class="card favorite-card" data-food="Chocolate Lava Cake">
+          <img class="favorite-image" src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?w=300&h=220&fit=crop" alt="Chocolate Lava Cake" />
+          <h3 class="favorite-name">Chocolate Lava Cake</h3>
+          <button class="btn btn-outline remove-fav-btn">
+            <i class="fa-regular fa-heart-crack"></i> Remove Favorite
+          </button>
+        </div>
+
+        <div class="card favorite-card" data-food="Masala Dosa">
+          <img class="favorite-image" src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=300&h=220&fit=crop" alt="Masala Dosa" />
+          <h3 class="favorite-name">Masala Dosa</h3>
+          <button class="btn btn-outline remove-fav-btn">
+            <i class="fa-regular fa-heart-crack"></i> Remove Favorite
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Shown by JavaScript only when all favorites have been removed -->
+      <p id="emptyFavMessage" class="empty-message hidden">
+        No favorites left. Go add some dishes you love!
+      </p>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5. SETTINGS SECTION -->
+    <!-- ============================================= -->
+    <section class="card settings-card">
+      <h2 class="section-title"><i class="fa-solid fa-gear"></i> Settings</h2>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <i class="fa-solid fa-moon"></i>
+          <span>Dark Mode</span>
+        </div>
+        <!-- A checkbox styled to look like a toggle switch -->
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div class="setting-label">
+          <i class="fa-solid fa-bell"></i>
+          <span>Notifications</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="notificationToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <button id="logoutBtn" class="btn btn-danger">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </section>
+
+  </main>
+
+     <footer class="footer">
+        <div class="footerContent">
+            <div class="footerCol footerBrand">
+                <h2 class="footerLogo">FOODIE <span class="hub">HUB</span></h2>
+                <p class="footerAbout">Where every meal makes a memorable experience. Fresh ingredients, honest flavors, warm service.</p>
+                <div class="socials">
+                    <a href="" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="" aria-label="Whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footerCol">
+                <h3>Quick Links</h3>
+                <ul class="footerLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="">Menu</a></li>
+                    <li><a href="">Events</a></li>
+                    <li><a href="">Reservations</a></li>
+                    <li><a href="">Contacts</a></li>
+                </ul>
+            </div>
+
+            <div class="footerCol">
+                <h3>Opening Hours</h3>
+                <ul class="footerLinks">
+                    <li>Mon - Fri: 10:00 AM - 11:00 PM</li>
+                    <li>Sat - Sun: 9:00 AM - 12:00 AM</li>
+                </ul>
+            </div>
+
+            <div class="footerCol">
+                <h3>Contact Us</h3>
+                <ul class="footerLinks">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Flavor Street, Food City</li>
+                    <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fa-solid fa-envelope"></i> hello@foodiehub.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footerBottom">
+            <p>&copy; <span id="year"></span> Foodie Hub. All rights reserved.</p>
+        </div>
+     </footer>
+
+
+  <!-- Our own JavaScript file, loaded at the end so the HTML loads first -->
+  <script src="profile.js"></script>
+</body>
+</html>

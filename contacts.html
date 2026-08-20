@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+     <div class="nav">
+        <h1 class="head">FOODIE <span class=hub>HUB</span></h1> 
+        <ul class="navlist">
+        <li><a  class="Home" href="index.html" alt="Home" >Home</a></li>
+       <li> <a class="Menu" href="mymenu.html" alt="Menu" >Menu</a></li>
+       <li><a class="Reservations" href="Reservation.html" alt="" >Reservations</a></li>
+       <li><a class="Contacts" href="contacts.html" alt="" >Contacts</a></li>
+       <li><a class="User" href="Profile.html" alt="" >User Profile</a></li>
+        </ul>
+        <div class="searchBox">
+            <input type="text" id="searchInput" class="searchInput" placeholder="Search dishes...">
+            <button id="searchBtn" class="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+     </div>
+<section class="contact">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you!</p>
+    <div class="container">
+        <div class="info">
+            <h2>Restaurant Information</h2>
+            <p><i class="fas fa-map-marker-alt"></i> Jaipur, Rajasthan</p>
+            <p><i class="fas fa-phone"></i> +91 9876543210</p>
+            <p><i class="fas fa-envelope"></i> restaurant@gmail.com</p>
+            <div class="social">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+        <div class="form">
+            <form id="contactForm">
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Your Name"
+                    required
+                >
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Your Email"
+                    required
+                >
+                <input
+                    type="text"
+                    id="phone"
+                    name="phone"
+                    placeholder="Phone Number"
+                    required
+                >
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Subject"
+                    required
+                >
+                <textarea
+                    id="message"
+                    name="message"
+                    rows="5"
+                    placeholder="Message"
+                    required
+                ></textarea>
+                <button type="submit">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+ <footer class="footer">
+        <div class="footerContent">
+            <div class="footerCol footerBrand">
+                <h2 class="footerLogo">FOODIE <span class="hub">HUB</span></h2>
+                <p class="footerAbout">Where every meal makes a memorable experience. Fresh ingredients, honest flavors, warm service.</p>
+                <div class="socials">
+                    <a href="" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="" aria-label="Whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footerCol">
+                <h3>Quick Links</h3>
+                <ul class="footerLinks">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="mymenu.html">Menu</a></li>
+                    <li><a href="Reservation.html">Reservations</a></li>
+                    <li><a href="contacts.html">Contacts</a></li>
+                    <li><a href="Profile.html">User Profile</a></li>
+                </ul>
+            </div>
+             <div class="footerCol">
+                <h3>Opening Hours</h3>
+                <ul class="footerLinks">
+                    <li>Mon - Fri: 10:00 AM - 11:00 PM</li>
+                    <li>Sat - Sun: 9:00 AM - 12:00 AM</li>
+                </ul>
+            </div>
+
+            <div class="footerCol">
+                <h3>Contact Us</h3>
+                <ul class="footerLinks">
+                    <li><i class="fa-solid fa-location-dot"></i> 123 Flavor Street, Food City</li>
+                    <li><i class="fa-solid fa-phone"></i> +91 98765 43210</li>
+                    <li><i class="fa-solid fa-envelope"></i> hello@foodiehub.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footerBottom">
+            <p>&copy; <span id="year"></span> Foodie Hub. All rights reserved.</p>
+        </div>
+     </footer>
+
+
+<script src="contact.js"></script>
+</body>
+</html>

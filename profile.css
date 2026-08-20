@@ -1,0 +1,663 @@
+
+:root {
+  --color-primary: orange;      /* warm tomato red - buttons, accents   */
+  --color-primary-dark: #e4bb8c; /* darker red for hover states          */
+  --color-secondary: #D4A373;    /* warm caramel - secondary accents     */
+  --color-background: #F8F5F0;   /* warm off-white - page background    */
+  --color-card: #FFFFFF;         /* card background                     */
+  --color-text: #3A2E2A;         /* main text color (warm dark brown)   */
+  --color-text-light: #7A6F68;   /* secondary/lighter text              */
+  --color-border: #ECE3D8;       /* subtle border color                 */
+
+  --shadow-soft: 0 4px 16px rgba(58, 46, 42, 0.08);
+  --shadow-hover: 0 10px 24px rgba(58, 46, 42, 0.14);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-full: 999px;
+
+  --font-heading: "Fraunces", serif;
+  --font-body: "Nunito Sans", sans-serif;
+}
+
+/* Dark mode overrides. This class is added to <body> by JavaScript
+   when the user flips the "Dark Mode" toggle. */
+body.dark-mode {
+  --color-background: #241A17;
+  --color-card: #2F231F;
+  --color-text: #F3EAE3;
+  --color-text-light: #C6B7AD;
+  --color-border: #4A3B34;
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* -----------------------------------------------------------------
+   2. RESET & BASE STYLES
+----------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding/border no longer add to width */
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* -----------------------------------------------------------------
+   3. NAVBAR
+----------------------------------------------------------------- */
+.nav{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    background-color:orange;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 0 40px;
+    margin-bottom: 80px;
+    
+}
+.head{
+    font-size: 65px;
+}
+.hub{
+    color: white;}
+
+
+.navlist{
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    gap: 35px;
+    list-style: none;
+    flex-wrap: wrap;
+
+
+}
+ul li a{
+    text-decoration: none;
+}
+/* -----------------------------------------------------------------
+   4. TOAST (welcome message that appears on page load)
+----------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background-color: var(--color-text);
+  color: var(--color-background);
+  padding: 14px 22px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  font-weight: 600;
+  z-index: 1000;
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* -----------------------------------------------------------------
+   5. PAGE LAYOUT
+----------------------------------------------------------------- */
+.page-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 120px 20px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Generic reusable "card" look used across the whole page */
+.card {
+  background-color: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.25s ease, transform 0.25s ease, background-color 0.3s ease;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-primary);
+}
+
+/* -----------------------------------------------------------------
+   6. PROFILE SECTION
+----------------------------------------------------------------- */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 32px;
+  flex-wrap: wrap;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--color-secondary);
+}
+
+/* Small "wax seal" style badge sitting on the profile photo -
+   a nod to a restaurant loyalty stamp */
+.avatar-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background-color: var(--color-primary);
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  border: 3px solid var(--color-card);
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 220px;
+}
+
+.profile-name {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* Input box that replaces the name when editing - hidden by default */
+.profile-name-input {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-md);
+  margin-bottom: 4px;
+  width: 100%;
+  max-width: 320px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.profile-email {
+  color: var(--color-text-light);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Utility class: hides any element it's applied to */
+.hidden {
+  display: none !important;
+}
+
+/* -----------------------------------------------------------------
+   7. BUTTONS
+----------------------------------------------------------------- */
+.btn {
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 11px 20px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.btn-danger {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-border);
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+.btn-danger:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+/* -----------------------------------------------------------------
+   8. STATISTICS SECTION
+----------------------------------------------------------------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 26px 16px;
+  text-align: center;
+}
+
+.stat-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.stat-icon {
+  font-size: 1.6rem;
+  color: var(--color-secondary);
+  margin-bottom: 10px;
+}
+
+.stat-number {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.stat-label {
+  color: var(--color-text-light);
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+/* -----------------------------------------------------------------
+   9. RECENT ORDERS SECTION
+----------------------------------------------------------------- */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.order-card {
+  overflow: hidden; /* keeps the image corners rounded */
+}
+
+.order-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.order-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.order-details {
+  padding: 16px;
+}
+
+.order-name {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+.order-price {
+  color: var(--color-secondary);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+}
+
+.status-delivered {
+  background-color: #E4F3E6;
+  color: #2E7D32;
+}
+
+.status-preparing {
+  background-color: #FDF1DD;
+  color: #B8720B;
+}
+
+.status-cancelled {
+  background-color: #FBE7E5;
+  color: var(--color-primary);
+}
+
+/* -----------------------------------------------------------------
+   10. FAVORITE FOODS SECTION
+----------------------------------------------------------------- */
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.favorite-card {
+  padding: 16px;
+  text-align: center;
+}
+
+.favorite-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+.favorite-image {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 12px;
+}
+
+.favorite-name {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--color-text-light);
+  padding: 20px;
+  font-style: italic;
+}
+
+/* -----------------------------------------------------------------
+   11. SETTINGS SECTION
+----------------------------------------------------------------- */
+.settings-card {
+  padding: 28px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.setting-row:last-of-type {
+  border-bottom: none;
+}
+
+.setting-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.setting-label i {
+  color: var(--color-secondary);
+  width: 18px;
+  text-align: center;
+}
+
+/* Toggle switch, built from a checkbox + a styled span ("slider") */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: var(--color-border);
+  border-radius: var(--radius-full);
+  transition: background-color 0.25s ease;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 20px;
+  left: 3px;
+  top: 3px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: transform 0.25s ease;
+}
+
+/* When the checkbox is checked, recolor and slide the circle */
+.switch input:checked + .slider {
+  background-color: var(--color-primary);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* -----------------------------------------------------------------
+   12. FOOTER
+----------------------------------------------------------------- */
+.footer{
+    background-color: black;
+    color: #f2f2f2;
+    padding: 60px 40px 0 40px;
+    font-family: "Montserrat", sans-serif;
+}
+.footerContent{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+.footerCol{
+    flex: 1 1 220px;
+}
+.footerBrand{
+    flex: 1 1 300px;
+}
+.footerLogo{
+    font-size: 32px;
+    color: white;
+    margin-bottom: 15px;
+}
+.footerLogo .hub{
+    color: orange;
+}
+footerAbout{
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cfcfcf;
+    max-width: 320px;
+}
+.footerCol h3{
+    color: orange;
+    font-size: 20px;
+    margin-bottom: 18px;
+    font-family: "Playfair Display", serif;
+}
+.footerLinks{
+    list-style: none;
+}
+.footerLinks li{
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #cfcfcf;
+}
+.footerLinks a{
+    color: #cfcfcf;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+.footerLinks a:hover{
+    color: orange;
+}
+.footerLinks i{
+    color: orange;
+    margin-right: 8px;
+    width: 16px;
+}
+.socials{
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+.socials a{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #1a1a1a;
+    color: orange;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+.socials a:hover{
+    background-color: orange;
+    color: black;
+}
+.footerBottom{
+    text-align: center;
+    padding: 20px 0;
+    font-size: 14px;
+    color: #aaaaaa;
+}
+
+/* -----------------------------------------------------------------
+   13. RESPONSIVE DESIGN
+   Below 768px (tablets/phones), stack things into single columns.
+----------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .stats-grid,
+  .orders-grid,
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 26px 20px;
+  }
+
+  .profile-info {
+    text-align: center;
+  }
+
+  .profile-email {
+    justify-content: center;
+  }
+
+  .profile-name-input {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .orders-grid,
+  .favorites-grid,
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media(max-width: 992px){
+    .head{ font-size: 45px; }
+    .navlist{ font-size: 18px; gap: 20px; }
+    .heading, .heading2{ font-size: 45px; }
+    .cards{ gap: 60px; }
+}
+@media(max-width: 768px){
+    .nav{
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+  .navlist{
+        justify-content: center;
+        gap: 15px;
+        font-size: 16px;
+    }
+    .searchBox{ width: 100%; }
+    .searchInput{ width: 100%; }
+  .footerContent{ text-align: center; justify-content: center; }
+    .footerAbout{ margin: 0 auto; }
+    .socials{ justify-content: center; }}
